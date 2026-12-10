@@ -1,0 +1,27 @@
+title: "GARUND SYSTEMS"
+tagline: "Sistemas, Redes y Telecomunicaciones"
+author: "GARUND SYSTEMS"
+description: "Blog técnico de ingeniería en sistemas, infraestructura, redes y telecomunicaciones. Proyectos reales, arquitecturas y guías prácticas."
+lang: es
+theme: null
+baseurl: "" # Si usas un repositorio de proyecto (ej. /blog), pon "/blog"
+url: "https://garundsystems.github.io" # Cambia por tu dominio o URL de GitHub Pages
+permalink: /blog/:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter_opts:
+    disable: true
+
+# Datos de contacto y redes (edítalos con tus enlaces reales)
+email: "contacto@garundsystems.com"
+github_username: "garundsystems"
+linkedin_url: "https://www.linkedin.com/"
+x_url: "https://x.com/"
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - _drafts

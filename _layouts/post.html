@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }} | {{ site.title }}</title>
+  <meta name="description" content="{{ page.excerpt | strip_html | truncate: 160 }}">
+  <link rel="icon" href="{{ '/assets/svg/icon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Rethink+Sans:ital,wght@0,400..800;1,400..800&family=Righteous&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1/themes/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <script>
+    (function() {
+      const saved = localStorage.getItem('garund-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
+</head>
+<body>
+  {% include navbar.html %}
+
+  <main class="main-container">
+    <article class="post-article">
+      <div class="post-breadcrumb">
+        <a href="{{ '/' | relative_url }}"><i class="fa-solid fa-arrow-left"></i> Volver al blog</a>
+      </div>
+
+      <header class="post-header">
+        <div class="post-tags">
+          {% for cat in page.categories %}
+            <span class="tag">{{ cat }}</span>
+          {% endfor %}
+        </div>
+
+        <h1 class="post-title">{{ page.title }}</h1>
+
+        {% if page.excerpt %}
+          <p class="post-lead">{{ page.excerpt | strip_html }}</p>
+        {% endif %}
+
+        {% assign words = content | number_of_words %}
+        {% assign read_time = words | divided_by: 200 %}
+        {% if read_time < 1 %}{% assign read_time = 1 %}{% endif %}
+
+        <div class="post-meta">
+          <span><i class="fa-regular fa-user"></i> {{ page.author | default: site.author }}</span>
+          <span><i class="fa-regular fa-calendar"></i> {% include fecha_es.html date=page.date %}</span>
+          <span><i class="fa-regular fa-clock"></i> {{ read_time }} min de lectura</span>
+        </div>
+
+        {% if page.img %}
+        <div class="post-cover">
+          <img src="{{ page.img }}" alt="{{ page.title }}">
+        </div>
+        {% endif %}
+      </header>
+
+      <div class="post-content">
+        {{ content }}
+      </div>
+
+      <nav class="post-pagination" aria-label="Navegación entre artículos">
+        {% if page.previous.url %}
+          <a href="{{ page.previous.url | relative_url }}" class="pagination-card prev">
+            <span class="pagination-label"><i class="fa-solid fa-chevron-left"></i> Artículo anterior</span>
+            <span class="pagination-title">{{ page.previous.title }}</span>
+          </a>
+        {% else %}
+          <div></div>
+        {% endif %}
+
+        {% if page.next.url %}
+          <a href="{{ page.next.url | relative_url }}" class="pagination-card next">
+            <span class="pagination-label">Siguiente artículo <i class="fa-solid fa-chevron-right"></i></span>
+            <span class="pagination-title">{{ page.next.title }}</span>
+          </a>
+        {% endif %}
+      </nav>
+    </article>
+  </main>
+
+  {% include footer.html %}
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-bash.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-python.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-json.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-sql.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-docker.min.js"></script>
+  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/copyButton.js' | relative_url }}"></script>
+</body>
+</html>

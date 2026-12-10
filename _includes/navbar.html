@@ -1,0 +1,24 @@
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="{{ '/' | relative_url }}" class="brand-lockup" aria-label="GARUND SYSTEMS Inicio">
+      <img src="{{ '/assets/svg/icon.svg' | relative_url }}" alt="GARUND" class="brand-icon" width="36" height="36">
+      <div class="brand-text">
+        <span class="brand-garund">GARUND</span>
+        <span class="brand-systems">SYSTEMS</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
+      <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="active"{% endif %}>Inicio</a>
+      <a href="{{ '/proyectos/' | relative_url }}" {% if page.url contains '/proyectos' %}class="active"{% endif %}>Proyectos</a>
+      <a href="{{ '/about/' | relative_url }}" {% if page.url contains '/about' %}class="active"{% endif %}>Acerca de</a>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+        <i class="fa-solid fa-moon" id="theme-icon"></i>
+      </button>
+    </nav>
+
+    <button class="nav-menu-btn" id="nav-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</header>

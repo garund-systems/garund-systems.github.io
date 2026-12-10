@@ -1,0 +1,51 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="{{ '/' | relative_url }}" class="brand-lockup">
+        <img src="{{ '/assets/svg/icon.svg' | relative_url }}" alt="GARUND" class="brand-icon" width="34" height="34">
+        <div class="brand-text">
+          <span class="brand-garund">GARUND</span>
+          <span class="brand-systems">SYSTEMS</span>
+        </div>
+      </a>
+      <p class="footer-desc">{{ site.description }}</p>
+      <p class="footer-copy">&copy; {{ 'now' | date: "%Y" }} GARUND SYSTEMS. Publicado con Jekyll y GitHub Pages.</p>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="{{ '/' | relative_url }}">Inicio</a></li>
+          <li><a href="{{ '/proyectos/' | relative_url }}">Proyectos</a></li>
+          <li><a href="{{ '/about/' | relative_url }}">Acerca de</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <div class="social-links">
+          {% if site.github_username %}
+          <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener" aria-label="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          {% endif %}
+          {% if site.linkedin_url %}
+          <a href="{{ site.linkedin_url }}" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin"></i>
+          </a>
+          {% endif %}
+          {% if site.x_url %}
+          <a href="{{ site.x_url }}" target="_blank" rel="noopener" aria-label="X / Twitter">
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+          {% endif %}
+        </div>
+        {% if site.email %}
+        <a href="mailto:{{ site.email }}" class="footer-mail">
+          <i class="fa-solid fa-envelope"></i> {{ site.email }}
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</footer>
