@@ -1,43 +1,46 @@
-# GARUND SYSTEMS — Blog Técnico (GitHub Pages + Jekyll)
+# GARUND SYSTEMS — Blog Técnico y Proyectos (GitHub Pages + Jekyll)
 
-Sitio web y blog técnico de **GARUND SYSTEMS**, diseñado para publicar artículos de proyectos, sistemas, infraestructura y telecomunicaciones utilizando **Markdown** y **GitHub Pages**.
+Sitio web de **GARUND SYSTEMS** en GitHub Pages con publicaciones divididas automáticamente en **Blog** (`/blog/`) y **Proyectos** (`/proyectos/`) utilizando archivos Markdown.
 
-## Identidad visual aplicada
-- **Paleta de colores:** Naranja `#E07A3A`, Carbón `#242223`, Claro `#F0F1F2`, Neutro `#757575`.
-- **Tipografías:** `Righteous` (marca), `Rethink Sans` (interfaz y lectura), `JetBrains Mono` (bloques de código).
-- **Funciones incluidas:** Modo claro/oscuro persistente, filtro de artículos por categoría, tiempo estimado de lectura, fechas en español, resaltado de sintaxis con Prism.js y botón de copiar código.
+## Cómo publicar y clasificar artículos
 
-## Cómo publicar un nuevo artículo en Markdown
+Todos los artículos se guardan en la carpeta `_posts/` con el formato `AAAA-MM-DD-titulo.md`. La pestaña en la que aparece cada artículo se controla con el campo `tipo:` en el encabezado (*Front Matter*):
 
-1. Crea un archivo nuevo dentro de la carpeta `_posts/` siguiendo la convención de nombres de Jekyll:
-   ```text
-   _posts/AAAA-MM-DD-titulo-sin-acentos-ni-espacios.md
-   ```
-2. Usa como base la plantilla ubicada en `_drafts/plantilla-articulo.md` y agrega el encabezado (*Front Matter*):
-   ```yaml
-   ---
-   layout: post
-   title: "Mi nuevo proyecto de telecomunicaciones"
-   excerpt: "Descripción breve del artículo."
-   author: "GARUND SYSTEMS"
-   date: 2026-12-20
-   categories: [telecomunicaciones, proyectos]
-   img: "/assets/images/portada.webp" # Opcional
-   ---
-   ```
-3. Haz `git add .`, `git commit -m "Nuevo artículo"` y `git push`. GitHub Pages compilará y publicará el cambio automáticamente.
+### 1. Publicar en la pestaña **Blog**
+Usa `_drafts/plantilla-blog.md` y coloca `tipo: blog` (si omites `tipo`, también se asignará automáticamente al Blog):
 
-## Cómo subirlo a GitHub Pages
+```yaml
+---
+layout: post
+tipo: blog
+title: "Título de tu artículo"
+excerpt: "Descripción breve."
+author: "GARUND SYSTEMS"
+date: 2026-12-20
+categories: [sistemas, telecomunicaciones]
+---
+```
 
-1. Crea un repositorio en GitHub (por ejemplo `garundsystems.github.io` o un repositorio de proyecto como `blog`).
-2. Sube todos los archivos de esta carpeta a la rama `main`.
-3. En `_config.yml`, ajusta `url`, `baseurl` (déjalo vacío `""` si usas dominio propio o `<usuario>.github.io`; pon `"/nombre-repo"` si es un repositorio de proyecto), y tus redes sociales/correo.
-4. Ve a **Settings → Pages** en tu repositorio y selecciona **Deploy from a branch → `main` / `/ (root)`**.
+### 2. Publicar en la pestaña **Proyectos**
+Usa `_drafts/plantilla-proyecto.md` y coloca `tipo: proyecto` (opcionalmente puedes añadir `estado` y `repositorio`):
 
-## Vista previa local (opcional)
+```yaml
+---
+layout: post
+tipo: proyecto
+estado: "Completado"
+repositorio: "https://github.com/garundsystems/mi-proyecto"
+title: "Nombre del proyecto"
+excerpt: "Descripción breve del proyecto."
+author: "GARUND SYSTEMS"
+date: 2026-12-20
+categories: [telecomunicaciones, infraestructura]
+---
+```
+
+## Vista previa local
 
 ```bash
 bundle install
 bundle exec jekyll serve --livereload
 ```
-Abre `http://127.0.0.1:4000` en tu navegador.

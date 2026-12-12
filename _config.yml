@@ -6,7 +6,7 @@ lang: es
 theme: null
 baseurl: "" # Si usas un repositorio de proyecto (ej. /blog), pon "/blog"
 url: "https://garundsystems.github.io" # Cambia por tu dominio o URL de GitHub Pages
-permalink: /blog/:title/
+permalink: /:title/
 
 markdown: kramdown
 kramdown:

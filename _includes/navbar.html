@@ -10,7 +10,8 @@
 
     <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
       <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="active"{% endif %}>Inicio</a>
-      <a href="{{ '/proyectos/' | relative_url }}" {% if page.url contains '/proyectos' %}class="active"{% endif %}>Proyectos</a>
+      <a href="{{ '/blog/' | relative_url }}" {% if page.url contains '/blog' or (page.layout == 'post' and page.tipo != 'proyecto') %}class="active"{% endif %}>Blog</a>
+      <a href="{{ '/proyectos/' | relative_url }}" {% if page.url contains '/proyectos' or (page.layout == 'post' and page.tipo == 'proyecto') %}class="active"{% endif %}>Proyectos</a>
       <a href="{{ '/about/' | relative_url }}" {% if page.url contains '/about' %}class="active"{% endif %}>Acerca de</a>
       <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
         <i class="fa-solid fa-moon" id="theme-icon"></i>

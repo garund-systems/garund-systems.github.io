@@ -1,7 +1,9 @@
 ---
 layout: post
+tipo: proyecto
+estado: "En producción"
 title: "Monitoreo de servidores y red con Prometheus, Node Exporter y Grafana"
-excerpt: "Guía práctica para desplegar observabilidad en tiempo real sobre servidores Linux utilizando Docker Compose."
+excerpt: "Implementación real de observabilidad en tiempo real sobre servidores Linux utilizando Docker Compose y alertas automatizadas."
 author: "GARUND SYSTEMS"
 date: 2026-12-05
 categories: [sistemas, infraestructura]
@@ -51,18 +53,6 @@ services:
 volumes:
   prometheus_data:
   grafana_data:
-```
-
-## Configuración mínima de `prometheus.yml`
-
-```yaml
-global:
-  scrape_interval: 15s
-
-scrape_configs:
-  - job_name: "servidor-principal"
-    static_configs:
-      - targets: ["node-exporter:9100"]
 ```
 
 Una vez levantados los contenedores con `docker compose up -d`, importa el dashboard **1860 (Node Exporter Full)** en Grafana para tener visibilidad completa en menos de cinco minutos.

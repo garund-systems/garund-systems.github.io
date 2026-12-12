@@ -1,10 +1,12 @@
 ---
 layout: post
+tipo: proyecto
+estado: "Completado"
 title: "Diseño de una red segmentada con VLANs para entornos multi-equipo"
 excerpt: "Cómo separar tráfico administrativo, cámaras PoE y equipos críticos para mejorar la seguridad y el rendimiento de tu red local."
 author: "GARUND SYSTEMS"
 date: 2026-12-10
-categories: [telecomunicaciones, proyectos]
+categories: [telecomunicaciones, infraestructura]
 ---
 
 Cuando una red local crece sin segmentación, cualquier falla de broadcast, bucle o dispositivo comprometido afecta a toda la operación. En **GARUND SYSTEMS** aplicamos segmentación por **VLANs (IEEE 802.1Q)** como estándar base en cada proyecto de infraestructura.
@@ -48,11 +50,7 @@ interface GigabitEthernet0/12
 
 ## Verificación básica
 
-Una vez aplicada la configuración, valida la tabla de VLANs y el enlace troncal antes de conectar el resto de los nodos:
-
 ```bash
 show vlan brief
 show interfaces trunk
 ```
-
-Con esta estructura, el aislamiento de fallas es inmediato y escalar a nuevas sucursales o enlaces VPN resulta mucho más ordenado.

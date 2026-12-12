@@ -3,6 +3,9 @@ layout: default
 title: "Inicio"
 ---
 
+{% assign blog_posts = site.posts | where_exp: "post", "post.tipo != 'proyecto'" %}
+{% assign project_posts = site.posts | where: "tipo", "proyecto" %}
+
 <section class="hero">
   <span class="hero-kicker"><i class="fa-solid fa-wave-square"></i> Bitácora Técnica &amp; Proyectos</span>
   <h1>Ingeniería en <span class="accent">sistemas</span>, redes y telecomunicaciones.</h1>
@@ -18,14 +21,16 @@ title: "Inicio"
 
   <a href="{{ latest_post.url | relative_url }}" class="featured-card">
     <div class="featured-media">
-      {% if latest_post.img %}
+      {% if latest_post.img and latest_post.img != "" %}
         <img src="{{ latest_post.img }}" alt="{{ latest_post.title }}">
       {% else %}
         <div class="media-fallback">GARUND</div>
       {% endif %}
     </div>
     <div class="featured-body">
-      <span class="featured-badge">Más reciente</span>
+      <span class="featured-badge">
+        {% if latest_post.tipo == "proyecto" %}Proyecto reciente{% else %}Artículo reciente{% endif %}
+      </span>
       <h3>{{ latest_post.title }}</h3>
       <span class="post-date-inline">{% include fecha_es.html date=latest_post.date %}</span>
       <p>{{ latest_post.excerpt | strip_html | truncate: 190 }}</p>
@@ -40,38 +45,34 @@ title: "Inicio"
 {% endif %}
 
 <section class="posts-section">
-  <div class="section-heading">
-    <h2>Todas las publicaciones</h2>
-    <div class="filter-bar" role="group" aria-label="Filtrar artículos por categoría">
-      <button class="filter-btn active" data-filter="all">Todos</button>
-      <button class="filter-btn" data-filter="sistemas">Sistemas</button>
-      <button class="filter-btn" data-filter="telecomunicaciones">Telecomunicaciones</button>
-      <button class="filter-btn" data-filter="proyectos">Proyectos</button>
-      <button class="filter-btn" data-filter="infraestructura">Infraestructura</button>
+  <div class="tabs-header">
+    <div class="section-tabs" role="tablist" aria-label="Secciones de publicaciones">
+      <button class="section-tab active" role="tab" aria-selected="true" data-tab="tab-blog">
+        <i class="fa-solid fa-file-lines"></i> Blog <span class="tab-count">{{ blog_posts.size }}</span>
+      </button>
+      <button class="section-tab" role="tab" aria-selected="false" data-tab="tab-proyectos">
+        <i class="fa-solid fa-diagram-project"></i> Proyectos <span class="tab-count">{{ project_posts.size }}</span>
+      </button>
+    </div>
+
+    <a href="{{ '/blog/' | relative_url }}" class="section-view-all" id="tab-view-all-link">
+      Ver todo el Blog <i class="fa-solid fa-arrow-right"></i>
+    </a>
+  </div>
+
+  <div class="tab-panel active" id="tab-blog" role="tabpanel">
+    <div class="posts-grid">
+      {% for post in blog_posts limit: 6 %}
+        {% include post_card.html post=post %}
+      {% endfor %}
     </div>
   </div>
 
-  <div class="posts-grid">
-    {% for post in site.posts %}
-    <a href="{{ post.url | relative_url }}" class="post-card" data-categories="{{ post.categories | join: ',' }}">
-      <div class="post-card-media">
-        {% if post.img %}
-          <img src="{{ post.img }}" alt="{{ post.title }}">
-        {% else %}
-          <div class="media-fallback">GARUND</div>
-        {% endif %}
-      </div>
-      <div class="post-card-body">
-        <span class="post-date-inline">{% include fecha_es.html date=post.date %}</span>
-        <h3>{{ post.title }}</h3>
-        <p>{{ post.excerpt | strip_html | truncate: 130 }}</p>
-        <div class="post-tags">
-          {% for cat in post.categories %}
-            <span class="tag">{{ cat }}</span>
-          {% endfor %}
-        </div>
-      </div>
-    </a>
-    {% endfor %}
+  <div class="tab-panel" id="tab-proyectos" role="tabpanel" hidden>
+    <div class="posts-grid">
+      {% for post in project_posts limit: 6 %}
+        {% include post_card.html post=post %}
+      {% endfor %}
+    </div>
   </div>
 </section>

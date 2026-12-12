@@ -1,10 +1,11 @@
 ---
 layout: post
+tipo: blog
 title: "Checklist de endurecimiento para desplegar servicios autoalojados en Linux"
 excerpt: "Pasos esenciales de seguridad, firewall y respaldos antes de publicar aplicaciones web en un servidor VPS."
 author: "GARUND SYSTEMS"
 date: 2026-11-28
-categories: [sistemas, proyectos, infraestructura]
+categories: [sistemas, infraestructura]
 ---
 
 Antes de instalar Docker o exponer cualquier servicio en un servidor Linux recién aprovisionado, conviene ejecutar una lista breve pero estricta de endurecimiento (*hardening*).
@@ -26,8 +27,6 @@ sudo sshd -t && sudo systemctl reload ssh
 ```
 
 ## 2. Firewall con UFW
-
-Bloquea todo el tráfico entrante por defecto y abre únicamente los puertos estrictamente necesarios:
 
 ```bash
 sudo ufw default deny incoming
