@@ -1,11 +1,11 @@
 title: "GARUND SYSTEMS"
-tagline: "Sistemas, Redes y Telecomunicaciones"
+tagline: "Systems, Networking & Telecommunications"
 author: "GARUND SYSTEMS"
-description: "Blog técnico de ingeniería en sistemas, infraestructura, redes y telecomunicaciones. Proyectos reales, arquitecturas y guías prácticas."
-lang: es
+description: "Technical blog on systems engineering, IT infrastructure, networking, and telecommunications. Real-world projects, architectures, and practical guides."
+lang: en
 theme: null
-baseurl: "" # Si usas un repositorio de proyecto (ej. /blog), pon "/blog"
-url: "https://garundsystems.github.io" # Cambia por tu dominio o URL de GitHub Pages
+baseurl: ""
+url: "https://garund-systems.github.io"
 permalink: /:title/
 
 markdown: kramdown
@@ -14,30 +14,15 @@ kramdown:
   syntax_highlighter_opts:
     disable: true
 
-# Configuración bilingüe (ES / EN) compatible con GitHub Pages
 defaults:
   - scope:
       path: ""
     values:
-      lang: es
-  - scope:
-      path: "en"
-    values:
       lang: en
-  - scope:
-      path: "_posts/es"
-    values:
-      lang: es
-      permalink: /:title/
-  - scope:
-      path: "_posts/en"
-    values:
-      lang: en
-      permalink: /en/:title/
 
-# Datos de contacto y redes (edítalos con tus enlaces reales)
-email: "contacto@garundsystems.com"
-github_username: "garundsystems"
+# Contact & social links
+email: "adriangr@garund.com"
+github_username: "garund-systems"
 linkedin_url: "https://www.linkedin.com/"
 x_url: "https://x.com/"
 
