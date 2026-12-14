@@ -1,10 +1,13 @@
 ---
 layout: default
 title: "Proyectos"
+lang: es
+ref: projects
 permalink: /proyectos/
 ---
 
-{% assign project_posts = site.posts | where: "tipo", "proyecto" %}
+{% assign lang_posts = site.posts | where: "lang", page.lang %}
+{% assign project_posts = lang_posts | where: "tipo", "proyecto" %}
 
 <section class="page-header">
   <span class="hero-kicker"><i class="fa-solid fa-diagram-project"></i> Implementaciones Reales</span>
@@ -31,7 +34,7 @@ permalink: /proyectos/
   </div>
   {% else %}
     <div class="empty-state">
-      <p>Aún no hay proyectos publicados. Crea un archivo Markdown en <code>_posts/</code> con <code>tipo: proyecto</code>.</p>
+      <p>Aún no hay proyectos publicados. Crea un archivo Markdown en <code>_posts/es/</code> con <code>tipo: proyecto</code>.</p>
     </div>
   {% endif %}
 </section>

@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Acerca de"
+lang: es
+ref: about
 permalink: /about/
 ---
 

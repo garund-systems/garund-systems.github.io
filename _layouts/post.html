@@ -1,10 +1,30 @@
+{% assign current_lang = page.lang | default: 'es' %}
+{% assign t = site.data.i18n[current_lang] %}
+{% if current_lang == 'es' %}
+  {% assign target_lang = 'en' %}
+{% else %}
+  {% assign target_lang = 'es' %}
+{% endif %}
+{% assign translated_post = nil %}
+{% if page.ref %}
+  {% assign matches = site.posts | where: "ref", page.ref | where: "lang", target_lang %}
+  {% if matches.size > 0 %}
+    {% assign translated_post = matches.first %}
+  {% endif %}
+{% endif %}
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="{{ current_lang }}" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ page.title }} | {{ site.title }}</title>
   <meta name="description" content="{{ page.excerpt | strip_html | truncate: 160 }}">
+  {% if page.ref %}
+    {% assign alt_posts = site.posts | where: "ref", page.ref %}
+    {% for alt in alt_posts %}
+      <link rel="alternate" hreflang="{{ alt.lang }}" href="{{ alt.url | absolute_url }}">
+    {% endfor %}
+  {% endif %}
   <link rel="icon" href="{{ '/assets/svg/icon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,18 +47,18 @@
     <article class="post-article">
       <div class="post-breadcrumb">
         {% if page.tipo == "proyecto" %}
-          <a href="{{ '/proyectos/' | relative_url }}"><i class="fa-solid fa-arrow-left"></i> Volver a Proyectos</a>
+          <a href="{{ t.urls.projects | relative_url }}"><i class="fa-solid fa-arrow-left"></i> {{ t.post.back_to_projects }}</a>
         {% else %}
-          <a href="{{ '/blog/' | relative_url }}"><i class="fa-solid fa-arrow-left"></i> Volver al Blog</a>
+          <a href="{{ t.urls.blog | relative_url }}"><i class="fa-solid fa-arrow-left"></i> {{ t.post.back_to_blog }}</a>
         {% endif %}
       </div>
 
       <header class="post-header">
         <div class="post-tags">
           {% if page.tipo == "proyecto" %}
-            <span class="tag tag-solid">Proyecto</span>
+            <span class="tag tag-solid">{{ t.post.tag_project }}</span>
           {% else %}
-            <span class="tag tag-solid">Blog</span>
+            <span class="tag tag-solid">{{ t.post.tag_blog }}</span>
           {% endif %}
           {% for cat in page.categories %}
             <span class="tag">{{ cat }}</span>
@@ -57,14 +77,19 @@
 
         <div class="post-meta">
           <span><i class="fa-regular fa-user"></i> {{ page.author | default: site.author }}</span>
-          <span><i class="fa-regular fa-calendar"></i> {% include fecha_es.html date=page.date %}</span>
-          <span><i class="fa-regular fa-clock"></i> {{ read_time }} min de lectura</span>
+          <span><i class="fa-regular fa-calendar"></i> {% include fecha.html date=page.date lang=current_lang %}</span>
+          <span><i class="fa-regular fa-clock"></i> {{ read_time }} {{ t.post.read_time }}</span>
           {% if page.estado %}
             <span><i class="fa-solid fa-circle-check"></i> {{ page.estado }}</span>
           {% endif %}
           {% if page.repositorio and page.repositorio != "" %}
             <a href="{{ page.repositorio }}" target="_blank" rel="noopener" class="post-repo-link">
-              <i class="fa-brands fa-github"></i> Ver repositorio
+              <i class="fa-brands fa-github"></i> {{ t.post.view_repo }}
+            </a>
+          {% endif %}
+          {% if translated_post %}
+            <a href="{{ translated_post.url | relative_url }}" class="post-repo-link">
+              <i class="fa-solid fa-language"></i> {{ t.post.available_in }} {{ t.post.other_lang_name }}
             </a>
           {% endif %}
         </div>
@@ -80,20 +105,36 @@
         {{ content }}
       </div>
 
-      <nav class="post-pagination" aria-label="Navegación entre artículos">
-        {% if page.previous.url %}
-          <a href="{{ page.previous.url | relative_url }}" class="pagination-card prev">
-            <span class="pagination-label"><i class="fa-solid fa-chevron-left"></i> Anterior</span>
-            <span class="pagination-title">{{ page.previous.title }}</span>
+      {% assign lang_posts = site.posts | where: "lang", current_lang %}
+      {% assign prev_post = nil %}
+      {% assign next_post = nil %}
+      {% for p in lang_posts %}
+        {% if p.url == page.url %}
+          {% unless forloop.first %}
+            {% assign next_index = forloop.index0 | minus: 1 %}
+            {% assign next_post = lang_posts[next_index] %}
+          {% endunless %}
+          {% unless forloop.last %}
+            {% assign prev_index = forloop.index0 | plus: 1 %}
+            {% assign prev_post = lang_posts[prev_index] %}
+          {% endunless %}
+        {% endif %}
+      {% endfor %}
+
+      <nav class="post-pagination" aria-label="{{ t.post.pagination_aria }}">
+        {% if prev_post %}
+          <a href="{{ prev_post.url | relative_url }}" class="pagination-card prev">
+            <span class="pagination-label"><i class="fa-solid fa-chevron-left"></i> {{ t.post.previous }}</span>
+            <span class="pagination-title">{{ prev_post.title }}</span>
           </a>
         {% else %}
           <div></div>
         {% endif %}
 
-        {% if page.next.url %}
-          <a href="{{ page.next.url | relative_url }}" class="pagination-card next">
-            <span class="pagination-label">Siguiente <i class="fa-solid fa-chevron-right"></i></span>
-            <span class="pagination-title">{{ page.next.title }}</span>
+        {% if next_post %}
+          <a href="{{ next_post.url | relative_url }}" class="pagination-card next">
+            <span class="pagination-label">{{ t.post.next }} <i class="fa-solid fa-chevron-right"></i></span>
+            <span class="pagination-title">{{ next_post.title }}</span>
           </a>
         {% endif %}
       </nav>

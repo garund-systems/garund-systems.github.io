@@ -14,6 +14,27 @@ kramdown:
   syntax_highlighter_opts:
     disable: true
 
+# Configuración bilingüe (ES / EN) compatible con GitHub Pages
+defaults:
+  - scope:
+      path: ""
+    values:
+      lang: es
+  - scope:
+      path: "en"
+    values:
+      lang: en
+  - scope:
+      path: "_posts/es"
+    values:
+      lang: es
+      permalink: /:title/
+  - scope:
+      path: "_posts/en"
+    values:
+      lang: en
+      permalink: /en/:title/
+
 # Datos de contacto y redes (edítalos con tus enlaces reales)
 email: "contacto@garundsystems.com"
 github_username: "garundsystems"

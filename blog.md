@@ -1,10 +1,13 @@
 ---
 layout: default
 title: "Blog"
+lang: es
+ref: blog
 permalink: /blog/
 ---
 
-{% assign blog_posts = site.posts | where_exp: "post", "post.tipo != 'proyecto'" %}
+{% assign lang_posts = site.posts | where: "lang", page.lang %}
+{% assign blog_posts = lang_posts | where_exp: "post", "post.tipo != 'proyecto'" %}
 
 <section class="page-header">
   <span class="hero-kicker"><i class="fa-solid fa-file-lines"></i> Artículos &amp; Guías</span>
@@ -31,7 +34,7 @@ permalink: /blog/
   </div>
   {% else %}
     <div class="empty-state">
-      <p>Aún no hay artículos en el blog. Crea un archivo Markdown en <code>_posts/</code> con <code>tipo: blog</code>.</p>
+      <p>Aún no hay artículos en el blog. Crea un archivo Markdown en <code>_posts/es/</code> con <code>tipo: blog</code>.</p>
     </div>
   {% endif %}
 </section>

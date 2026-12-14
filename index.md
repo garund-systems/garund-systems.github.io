@@ -1,10 +1,13 @@
 ---
 layout: default
 title: "Inicio"
+lang: es
+ref: home
 ---
 
-{% assign blog_posts = site.posts | where_exp: "post", "post.tipo != 'proyecto'" %}
-{% assign project_posts = site.posts | where: "tipo", "proyecto" %}
+{% assign lang_posts = site.posts | where: "lang", page.lang %}
+{% assign blog_posts = lang_posts | where_exp: "post", "post.tipo != 'proyecto'" %}
+{% assign project_posts = lang_posts | where: "tipo", "proyecto" %}
 
 <section class="hero">
   <span class="hero-kicker"><i class="fa-solid fa-wave-square"></i> Bitácora Técnica &amp; Proyectos</span>
@@ -12,7 +15,7 @@ title: "Inicio"
   <p>Documentamos proyectos reales, arquitecturas de infraestructura, despliegue de servidores y guías prácticas sobre redes y comunicaciones modernas.</p>
 </section>
 
-{% assign latest_post = site.posts.first %}
+{% assign latest_post = lang_posts.first %}
 {% if latest_post %}
 <section class="featured-section">
   <div class="section-heading">
@@ -32,7 +35,7 @@ title: "Inicio"
         {% if latest_post.tipo == "proyecto" %}Proyecto reciente{% else %}Artículo reciente{% endif %}
       </span>
       <h3>{{ latest_post.title }}</h3>
-      <span class="post-date-inline">{% include fecha_es.html date=latest_post.date %}</span>
+      <span class="post-date-inline">{% include fecha.html date=latest_post.date lang=page.lang %}</span>
       <p>{{ latest_post.excerpt | strip_html | truncate: 190 }}</p>
       <div class="post-tags">
         {% for cat in latest_post.categories %}
@@ -55,7 +58,11 @@ title: "Inicio"
       </button>
     </div>
 
-    <a href="{{ '/blog/' | relative_url }}" class="section-view-all" id="tab-view-all-link">
+    <a href="{{ '/blog/' | relative_url }}" class="section-view-all" id="tab-view-all-link"
+       data-blog-url="{{ '/blog/' | relative_url }}"
+       data-blog-label="Ver todo el Blog"
+       data-projects-url="{{ '/proyectos/' | relative_url }}"
+       data-projects-label="Ver todos los Proyectos">
       Ver todo el Blog <i class="fa-solid fa-arrow-right"></i>
     </a>
   </div>

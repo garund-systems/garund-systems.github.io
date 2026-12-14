@@ -1,6 +1,27 @@
+{% assign current_lang = page.lang | default: 'es' %}
+{% assign t = site.data.i18n[current_lang] %}
+{% if current_lang == 'es' %}
+  {% assign target_lang = 'en' %}
+  {% assign fallback_url = '/en/' %}
+{% else %}
+  {% assign target_lang = 'es' %}
+  {% assign fallback_url = '/' %}
+{% endif %}
+
+{% assign translated_url = fallback_url %}
+{% if page.ref %}
+  {% assign translated_posts = site.posts | where: "ref", page.ref | where: "lang", target_lang %}
+  {% assign translated_pages = site.pages | where: "ref", page.ref | where: "lang", target_lang %}
+  {% if translated_posts.size > 0 %}
+    {% assign translated_url = translated_posts.first.url %}
+  {% elsif translated_pages.size > 0 %}
+    {% assign translated_url = translated_pages.first.url %}
+  {% endif %}
+{% endif %}
+
 <header class="navbar">
   <div class="navbar-inner">
-    <a href="{{ '/' | relative_url }}" class="brand-lockup" aria-label="GARUND SYSTEMS Inicio">
+    <a href="{{ t.urls.home | relative_url }}" class="brand-lockup" aria-label="{{ t.nav.aria_home }}">
       <img src="{{ '/assets/svg/icon.svg' | relative_url }}" alt="GARUND" class="brand-icon" width="36" height="36">
       <div class="brand-text">
         <span class="brand-garund">GARUND</span>
@@ -8,17 +29,20 @@
       </div>
     </a>
 
-    <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
-      <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="active"{% endif %}>Inicio</a>
-      <a href="{{ '/blog/' | relative_url }}" {% if page.url contains '/blog' or (page.layout == 'post' and page.tipo != 'proyecto') %}class="active"{% endif %}>Blog</a>
-      <a href="{{ '/proyectos/' | relative_url }}" {% if page.url contains '/proyectos' or (page.layout == 'post' and page.tipo == 'proyecto') %}class="active"{% endif %}>Proyectos</a>
-      <a href="{{ '/about/' | relative_url }}" {% if page.url contains '/about' %}class="active"{% endif %}>Acerca de</a>
-      <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+    <nav class="nav-links" id="nav-links" aria-label="{{ t.nav.aria_main }}">
+      <a href="{{ t.urls.home | relative_url }}" {% if page.ref == 'home' %}class="active"{% endif %}>{{ t.nav.home }}</a>
+      <a href="{{ t.urls.blog | relative_url }}" {% if page.ref == 'blog' or (page.layout == 'post' and page.tipo != 'proyecto') %}class="active"{% endif %}>{{ t.nav.blog }}</a>
+      <a href="{{ t.urls.projects | relative_url }}" {% if page.ref == 'projects' or (page.layout == 'post' and page.tipo == 'proyecto') %}class="active"{% endif %}>{{ t.nav.projects }}</a>
+      <a href="{{ t.urls.about | relative_url }}" {% if page.ref == 'about' %}class="active"{% endif %}>{{ t.nav.about }}</a>
+      <a href="{{ translated_url | relative_url }}" class="lang-toggle" title="{{ t.nav.lang_title }}" aria-label="{{ t.nav.lang_aria }}" style="display:inline-flex;align-items:center;gap:0.35rem;font-family:'JetBrains Mono',monospace;font-size:0.82rem;font-weight:600;padding:0.35rem 0.65rem;border:1px solid currentColor;border-radius:8px;opacity:0.9;">
+        <i class="fa-solid fa-globe"></i> {{ t.nav.lang_label }}
+      </a>
+      <button id="theme-toggle" class="theme-toggle" aria-label="{{ t.nav.aria_theme }}" title="{{ t.nav.title_theme }}">
         <i class="fa-solid fa-moon" id="theme-icon"></i>
       </button>
     </nav>
 
-    <button class="nav-menu-btn" id="nav-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+    <button class="nav-menu-btn" id="nav-menu-btn" aria-label="{{ t.nav.aria_menu }}" aria-expanded="false">
       <i class="fa-solid fa-bars"></i>
     </button>
   </div>
