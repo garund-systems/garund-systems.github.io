@@ -1,4 +1,4 @@
-{%- assign date_lang = include.lang | default: page.lang | default: 'es' -%}
+{%- assign date_lang = include.lang | default: page.lang | default: 'en' -%}
 {%- if date_lang == 'en' -%}
 {{ include.date | date: "%B %-d, %Y" }}
 {%- else -%}

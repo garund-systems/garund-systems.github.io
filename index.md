@@ -3,9 +3,8 @@ layout: default
 title: "Home"
 lang: en
 ref: home
-permalink: /en/
+permalink: /
 ---
-
 {% assign lang_posts = site.posts | where: "lang", page.lang %}
 {% assign blog_posts = lang_posts | where_exp: "post", "post.tipo != 'proyecto'" %}
 {% assign project_posts = lang_posts | where: "tipo", "proyecto" %}

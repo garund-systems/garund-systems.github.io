@@ -3,7 +3,7 @@ layout: default
 title: "About"
 lang: en
 ref: about
-permalink: /en/about/
+permalink: /about/
 ---
 
 <section class="about-banner">

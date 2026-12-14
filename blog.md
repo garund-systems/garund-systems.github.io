@@ -3,7 +3,7 @@ layout: default
 title: "Blog"
 lang: en
 ref: blog
-permalink: /en/blog/
+permalink: /blog/
 ---
 
 {% assign lang_posts = site.posts | where: "lang", page.lang %}
