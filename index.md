@@ -58,13 +58,11 @@ permalink: /
       </button>
     </div>
 
-    <a href="{{ '/en/blog/' | relative_url }}" class="section-view-all" id="tab-view-all-link"
-       data-blog-url="{{ '/en/blog/' | relative_url }}"
-       data-blog-label="View all Blog posts"
-       data-projects-url="{{ '/en/projects/' | relative_url }}"
-       data-projects-label="View all Projects">
-      View all Blog posts <i class="fa-solid fa-arrow-right"></i>
-    </a>
+    <a href="{{ '/blog/' | relative_url }}" class="section-view-all" id="tab-view-all-link"
+   data-blog-url="{{ '/blog/' | relative_url }}"
+   data-blog-label="View all Blog posts"
+   data-projects-url="{{ '/projects/' | relative_url }}"
+   data-projects-label="View all Projects">
   </div>
 
   <div class="tab-panel active" id="tab-blog" role="tabpanel">

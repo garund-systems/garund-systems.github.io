@@ -55,10 +55,10 @@ en:
     lang_title: "Cambiar a Español"
     lang_aria: "Switch language to Spanish"
   urls:
-    home: "/en/"
-    blog: "/en/blog/"
-    projects: "/en/projects/"
-    about: "/en/about/"
+    home: "/"
+    blog: "/blog/"
+    projects: "/projects/"
+    about: "/about/"
   footer:
     powered_by: "Published with Jekyll and GitHub Pages."
     navigation: "Navigation"
