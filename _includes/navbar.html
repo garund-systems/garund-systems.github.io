@@ -1,23 +1,6 @@
 {% assign current_lang = page.lang | default: 'es' %}
 {% assign t = site.data.i18n[current_lang] %}
-{% if current_lang == 'es' %}
-  {% assign target_lang = 'en' %}
-  {% assign fallback_url = '/en/' %}
-{% else %}
-  {% assign target_lang = 'es' %}
-  {% assign fallback_url = '/' %}
-{% endif %}
 
-{% assign translated_url = fallback_url %}
-{% if page.ref %}
-  {% assign translated_posts = site.posts | where: "ref", page.ref | where: "lang", target_lang %}
-  {% assign translated_pages = site.pages | where: "ref", page.ref | where: "lang", target_lang %}
-  {% if translated_posts.size > 0 %}
-    {% assign translated_url = translated_posts.first.url %}
-  {% elsif translated_pages.size > 0 %}
-    {% assign translated_url = translated_pages.first.url %}
-  {% endif %}
-{% endif %}
 
 <header class="navbar">
   <div class="navbar-inner">
@@ -34,9 +17,7 @@
       <a href="{{ t.urls.blog | relative_url }}" {% if page.ref == 'blog' or (page.layout == 'post' and page.tipo != 'proyecto') %}class="active"{% endif %}>{{ t.nav.blog }}</a>
       <a href="{{ t.urls.projects | relative_url }}" {% if page.ref == 'projects' or (page.layout == 'post' and page.tipo == 'proyecto') %}class="active"{% endif %}>{{ t.nav.projects }}</a>
       <a href="{{ t.urls.about | relative_url }}" {% if page.ref == 'about' %}class="active"{% endif %}>{{ t.nav.about }}</a>
-      <a href="{{ translated_url | relative_url }}" class="lang-toggle" title="{{ t.nav.lang_title }}" aria-label="{{ t.nav.lang_aria }}" style="display:inline-flex;align-items:center;gap:0.35rem;font-family:'JetBrains Mono',monospace;font-size:0.82rem;font-weight:600;padding:0.35rem 0.65rem;border:1px solid currentColor;border-radius:8px;opacity:0.9;">
-        <i class="fa-solid fa-globe"></i> {{ t.nav.lang_label }}
-      </a>
+      
       <button id="theme-toggle" class="theme-toggle" aria-label="{{ t.nav.aria_theme }}" title="{{ t.nav.title_theme }}">
         <i class="fa-solid fa-moon" id="theme-icon"></i>
       </button>
