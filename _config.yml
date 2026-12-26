@@ -4,8 +4,8 @@ author: "GARUND SYSTEMS"
 description: "Technical blog on systems engineering, IT infrastructure, networking, and telecommunications. Real-world projects, architectures, and practical guides."
 lang: en
 theme: null
+url: "https://garund.com"
 baseurl: ""
-url: "https://garund-systems.github.io"
 permalink: /:title/
 
 markdown: kramdown
